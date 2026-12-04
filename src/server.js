@@ -12,6 +12,7 @@ import cookieParser from "cookie-parser"
 
 // Routers
 import authRouter from "../src/services/auth/routes/authRouter.js"
+import clientRouter from "../src/services/client/routes/clientRoutes.js"
 
 /**
  * Initialize Express app
@@ -75,7 +76,8 @@ app.get("/", (req, res) => {
 /**
  * API Routes
  */
-app.use("/api/auth", authRouter)
+app.use("/api/auth", authRouter);
+app.use("/api", clientRouter);
 
 /**
  * 404 Handler
